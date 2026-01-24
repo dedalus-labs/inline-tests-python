@@ -37,7 +37,7 @@ inline_tests = "inline_tests.plugin"
 
 [project.urls]
 Homepage = "https://github.com/dedalus-labs/inline-tests-python"
-Documentation = "https://dedalus-labs.github.io/inline-tests-python"
+Documentation = "https://oss.dedaluslabs.ai/inline-tests-python"
 Repository = "https://github.com/dedalus-labs/inline-tests-python"
 Issues = "https://github.com/dedalus-labs/inline-tests-python/issues"
 

@@ -3,7 +3,7 @@
 
 site_name: inline-tests
 site_description: Rust-like inline testing in Python, without the compiler.
-site_url: https://dedalus-labs.github.io/inline-tests-python
+site_url: https://oss.dedaluslabs.ai/inline-tests-python
 repo_url: https://github.com/dedalus-labs/inline-tests-python
 repo_name: dedalus-labs/inline-tests-python
 site_author: Dedalus Labs

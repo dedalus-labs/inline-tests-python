@@ -183,7 +183,7 @@ MIT
 
 ## Links
 
-- [Documentation](https://dedalus-labs.github.io/inline-tests-python)
+- [Documentation](https://oss.dedaluslabs.ai/inline-tests-python)
 - [Dedalus Labs](https://dedaluslabs.ai)
 - [Discord](https://discord.com/invite/RuDhZKnq5R)
 

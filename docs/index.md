@@ -69,7 +69,7 @@ That's it.
 
 **For LLMs:**
 
-- [`llms.txt`](https://dedalus-labs.github.io/inline-tests-python/llms.txt)
-- [`llms-full.txt`](https://dedalus-labs.github.io/inline-tests-python/llms-full.txt)
+- [`llms.txt`](https://oss.dedaluslabs.ai/inline-tests-python/llms.txt)
+- [`llms-full.txt`](https://oss.dedaluslabs.ai/inline-tests-python/llms-full.txt)
 
 **Viewing locally:** `uv sync --extra docs && uv run mkdocs serve` -> [localhost:8000](http://127.0.0.1:8000)

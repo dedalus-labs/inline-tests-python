@@ -1,0 +1,160 @@
+# Copyright (c) 2026 Dedalus Labs, Inc. and its contributors
+# SPDX-License-Identifier: MIT
+
+site_name: inline-tests
+site_description: Rust-like inline testing in Python, without the compiler.
+site_url: https://dedalus-labs.github.io/inline-tests-python
+repo_url: https://github.com/dedalus-labs/inline-tests-python
+repo_name: dedalus-labs/inline-tests-python
+site_author: Dedalus Labs
+
+theme:
+  name: material
+  logo: assets/logo.svg
+  favicon: assets/logo.svg
+  palette:
+    - media: "(prefers-color-scheme)"
+      toggle:
+        icon: material/theme-light-dark
+        name: "Theme: auto (click for light)"
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle:
+        icon: material/weather-sunny
+        name: "Theme: light (click for dark)"
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle:
+        icon: material/weather-night
+        name: "Theme: dark (click for auto)"
+  features:
+    - navigation.path
+    - navigation.instant
+    - navigation.instant.prefetch
+    - navigation.instant.progress
+    - navigation.sections
+    - navigation.indexes
+    - navigation.top
+    - navigation.footer
+    - navigation.tracking
+    - content.code.copy
+    - content.code.annotate
+    - content.tabs.link
+    - search.suggest
+    - search.highlight
+    - toc.follow
+  icon:
+    repo: fontawesome/brands/github
+
+plugins:
+  - search
+  - git-revision-date-localized:
+      timezone: UTC
+      fallback_to_build_date: true
+      enable_creation_date: true
+      enable_git_follow: false
+  - llmstxt:
+      full_output: llms-full.txt
+      markdown_description: |
+        inline-tests is a pytest plugin for colocating tests with implementation,
+        Rust-style. Use @test or @it decorators to mark functions as tests, then
+        run with `itest`. Tests live next to the code they test.
+
+        Key features: @test/@it decorators, AST-based collection, zero overhead
+        when not testing, full pytest compatibility including fixtures, parametrize,
+        async, and all plugins.
+      sections:
+        Getting Started:
+          - getting-started/installation.md
+          - getting-started/quickstart.md
+        Usage:
+          - usage/decorator.md
+          - usage/cli.md
+          - usage/pytest-integration.md
+        Reference:
+          - reference/api.md
+          - reference/extras.md
+  - llmstxt-md:
+      enable_markdown_urls: true
+      enable_llms_txt: false
+      enable_llms_full: false
+      enable_copy_button: true
+      copy_button_text: "Copy page"
+      copy_button_position:
+        top: "80px"
+        right: "20px"
+        z_index: "2000"
+      copy_button_style:
+        background: "#9b99e8"
+        color: "white"
+        border: "none"
+        padding: "8px 16px"
+        border_radius: "8px"
+        font_size: "13px"
+        font_weight: "500"
+        box_shadow: "0 2px 8px rgba(155, 153, 232, 0.3)"
+      sections:
+        All:
+          - "*.md"
+          - "**/*.md"
+  - mkdocstrings:
+      handlers:
+        python:
+          options:
+            show_source: true
+            show_root_heading: true
+            heading_level: 3
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.magiclink
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.keys
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - tables
+  - attr_list
+  - md_in_html
+  - toc:
+      permalink: true
+      anchorlink: true
+
+nav:
+  - Home: index.md
+  - Getting Started:
+      - getting-started/index.md
+      - Installation: getting-started/installation.md
+      - Quick Start: getting-started/quickstart.md
+  - Usage:
+      - usage/index.md
+      - The Decorator: usage/decorator.md
+      - CLI: usage/cli.md
+      - pytest Integration: usage/pytest-integration.md
+  - Reference:
+      - reference/index.md
+      - API: reference/api.md
+      - Extras: reference/extras.md
+  - Contributing:
+      - Conventional Commits: conventional-commits.md
+
+extra_css:
+  - assets/theme.css
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/dedalus-labs/inline-tests-python
+    - icon: fontawesome/brands/python
+      link: https://pypi.org/project/inline-tests/
+
+validation:
+  omitted_files: warn
+  absolute_links: warn
+  unrecognized_links: warn

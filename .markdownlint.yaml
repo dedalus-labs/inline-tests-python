@@ -1,0 +1,53 @@
+# Copyright (c) 2026 Dedalus Labs, Inc. and its contributors
+# SPDX-License-Identifier: MIT
+---
+# Markdown linting configuration
+# https://github.com/DavidAnson/markdownlint
+
+default: true
+
+# MD007/unordered-list-indent - allow 2-space indent
+MD007: false
+
+# MD012/no-multiple-blanks
+MD012:
+  maximum: 2
+
+# MD013/line-length - disabled for docs with tables and code
+MD013: false
+
+# MD024/no-duplicate-heading - allow under different parents
+MD024:
+  siblings_only: true
+
+# MD026/no-trailing-punctuation - allow ? for FAQs
+MD026:
+  punctuation: ".,;:!"
+
+# MD033/no-inline-html - allow for admonitions, tabs
+MD033: false
+
+# MD034/no-bare-urls - common in docs
+MD034: false
+
+# MD036/no-emphasis-as-heading
+MD036: false
+
+# MD041/first-line-h1
+MD041: false
+
+# MD046/code-block-style - disabled for mkdocs-material content tabs
+MD046: false
+
+# MD048/code-fence-style
+MD048:
+  style: backtick
+
+# MD051/link-fragments - disabled for reference docs with custom anchors
+MD051: false
+
+# MD028/no-blanks-blockquote - disabled for reference docs
+MD028: false
+
+# MD059/link-text-descriptive - "here" links are sometimes fine
+MD059: false

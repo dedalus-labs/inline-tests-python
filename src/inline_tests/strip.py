@@ -53,7 +53,8 @@ class TestStripper(ast.NodeTransformer):
             return None
         # Also strip @test methods from non-test classes
         node.body = [
-            child for child in node.body
+            child
+            for child in node.body
             if not (isinstance(child, (ast.FunctionDef, ast.AsyncFunctionDef)) and _has_test_decorator(child))
         ]
         return node
@@ -111,7 +112,7 @@ def strip_directory(src: Path, dst: Path) -> Iterator[Path]:
 @test
 def strips_simple_test_function():
     """@test function is removed."""
-    source = '''
+    source = """
 def keep_me():
     pass
 
@@ -121,7 +122,7 @@ def remove_me():
 
 def also_keep():
     return 1
-'''
+"""
     result = strip_source(source)
     assert "keep_me" in result
     assert "also_keep" in result
@@ -131,14 +132,14 @@ def also_keep():
 @test
 def strips_test_with_reason():
     """@test(reason=...) function is removed."""
-    source = '''
+    source = """
 @test(reason="regression")
 def remove_me():
     pass
 
 def keep_me():
     pass
-'''
+"""
     result = strip_source(source)
     assert "keep_me" in result
     assert "remove_me" not in result
@@ -147,14 +148,14 @@ def keep_me():
 @test
 def strips_it_alias():
     """@it function is removed."""
-    source = '''
+    source = """
 @it
 def should_be_removed():
     pass
 
 def keep():
     pass
-'''
+"""
     result = strip_source(source)
     assert "keep" in result
     assert "should_be_removed" not in result
@@ -163,14 +164,14 @@ def keep():
 @test
 def strips_async_test():
     """Async @test function is removed."""
-    source = '''
+    source = """
 @test
 async def async_test():
     pass
 
 async def async_keep():
     pass
-'''
+"""
     result = strip_source(source)
     assert "async_keep" in result
     assert "async_test" not in result
@@ -179,7 +180,7 @@ async def async_keep():
 @test
 def strips_test_class():
     """@test class is removed entirely."""
-    source = '''
+    source = """
 @test
 class TestSuite:
     def test_one(self):
@@ -187,7 +188,7 @@ class TestSuite:
 
 class KeepMe:
     pass
-'''
+"""
     result = strip_source(source)
     assert "KeepMe" in result
     assert "TestSuite" not in result
@@ -196,7 +197,7 @@ class KeepMe:
 @test
 def strips_test_methods_from_non_test_class():
     """@test methods inside non-test classes are removed."""
-    source = '''
+    source = """
 class MyClass:
     def regular_method(self):
         pass
@@ -207,7 +208,7 @@ class MyClass:
 
     def another_regular(self):
         pass
-'''
+"""
     result = strip_source(source)
     assert "MyClass" in result
     assert "regular_method" in result
@@ -218,7 +219,7 @@ class MyClass:
 @test
 def preserves_imports():
     """Import statements are preserved."""
-    source = '''
+    source = """
 from inline_tests import test
 import os
 
@@ -228,7 +229,7 @@ def remove_me():
 
 def keep():
     return os.getcwd()
-'''
+"""
     result = strip_source(source)
     assert "import os" in result
     assert "keep" in result
@@ -238,7 +239,7 @@ def keep():
 @test
 def preserves_other_decorators():
     """Non-test decorators are preserved."""
-    source = '''
+    source = """
 @property
 def my_prop(self):
     pass
@@ -250,7 +251,7 @@ def my_static():
 @test
 def remove_me():
     pass
-'''
+"""
     result = strip_source(source)
     assert "my_prop" in result
     assert "my_static" in result
@@ -260,11 +261,11 @@ def remove_me():
 @test
 def handles_empty_result():
     """File with only tests produces minimal valid Python."""
-    source = '''
+    source = """
 @test
 def only_test():
     pass
-'''
+"""
     result = strip_source(source)
     # Should be empty or whitespace, but valid Python
     ast.parse(result)  # Should not raise

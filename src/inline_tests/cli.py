@@ -61,33 +61,21 @@ if __name__ == "__main__":
 @test
 def cli_invokes_pytest():
     """itest --help shows pytest help."""
-    result = subprocess.run(
-        [sys.executable, "-m", "inline_tests.cli", "--help"],
-        capture_output=True,
-        text=True,
-    )
+    result = subprocess.run([sys.executable, "-m", "inline_tests.cli", "--help"], capture_output=True, text=True)
     assert result.returncode == 0
 
 
 @test
 def cli_forwards_args():
     """itest --version shows pytest version."""
-    result = subprocess.run(
-        [sys.executable, "-m", "inline_tests.cli", "--version"],
-        capture_output=True,
-        text=True,
-    )
+    result = subprocess.run([sys.executable, "-m", "inline_tests.cli", "--version"], capture_output=True, text=True)
     assert "pytest" in result.stdout
 
 
 @test
 def cli_strip_shows_usage():
     """itest strip without args shows usage."""
-    result = subprocess.run(
-        [sys.executable, "-m", "inline_tests.cli", "strip"],
-        capture_output=True,
-        text=True,
-    )
+    result = subprocess.run([sys.executable, "-m", "inline_tests.cli", "strip"], capture_output=True, text=True)
     assert result.returncode == 2
     assert "Usage" in result.stderr
 
@@ -100,9 +88,7 @@ def cli_strip_file(tmp_path: Path) -> None:
     src.write_text("@test\ndef remove(): pass\ndef keep(): pass")
 
     result = subprocess.run(
-        [sys.executable, "-m", "inline_tests.cli", "strip", str(src), "-o", str(dst)],
-        capture_output=True,
-        text=True,
+        [sys.executable, "-m", "inline_tests.cli", "strip", str(src), "-o", str(dst)], capture_output=True, text=True
     )
     assert result.returncode == 0
     content = dst.read_text()

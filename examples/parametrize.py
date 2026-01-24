@@ -33,15 +33,7 @@ def is_palindrome(s: str) -> bool:
 
 @test
 @pytest.mark.parametrize(
-    "n,expected",
-    [
-        (1, "1"),
-        (2, "2"),
-        (3, "Fizz"),
-        (5, "Buzz"),
-        (15, "FizzBuzz"),
-        (30, "FizzBuzz"),
-    ],
+    "n,expected", [(1, "1"), (2, "2"), (3, "Fizz"), (5, "Buzz"), (15, "FizzBuzz"), (30, "FizzBuzz")]
 )
 def fizzbuzz_cases(n: int, expected: str) -> None:
     assert fizzbuzz(n) == expected
@@ -49,14 +41,7 @@ def fizzbuzz_cases(n: int, expected: str) -> None:
 
 @test
 @pytest.mark.parametrize(
-    "s,expected",
-    [
-        ("radar", True),
-        ("hello", False),
-        ("A man a plan a canal Panama", True),
-        ("", True),
-        ("a", True),
-    ],
+    "s,expected", [("radar", True), ("hello", False), ("A man a plan a canal Panama", True), ("", True), ("a", True)]
 )
 def palindrome_cases(s: str, expected: bool) -> None:
     assert is_palindrome(s) == expected

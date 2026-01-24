@@ -34,7 +34,7 @@ class LicenseType(str, Enum):
         """SPDX license header text."""
         headers: dict[LicenseType, str] = {
             LicenseType.MIT: """# Copyright (c) 2026 Dedalus Labs, Inc. and its contributors
-# SPDX-License-Identifier: MIT""",
+# SPDX-License-Identifier: MIT"""
         }
         return headers[self]
 
@@ -67,9 +67,7 @@ class Config:
     def default(cls) -> Config:
         """Default configuration."""
         return cls(
-            license_mapping={
-                LicenseType.MIT: LicenseConfig(dirs=("src", "tests", ".github/scripts")),
-            },
+            license_mapping={LicenseType.MIT: LicenseConfig(dirs=("src", "tests", ".github/scripts"))},
             exclude_patterns=(
                 "**/venv/**",
                 "**/.venv/**",
@@ -177,11 +175,7 @@ def find_python_files(config: Config) -> list[FileEntry]:
             for file_path in dir_path.rglob("*.py"):
                 if file_path not in seen and not should_skip_file(file_path, config):
                     seen.add(file_path)
-                    entries.append(FileEntry(
-                        path=file_path,
-                        license_type=license_type,
-                        header=license_type.header,
-                    ))
+                    entries.append(FileEntry(path=file_path, license_type=license_type, header=license_type.header))
 
     return sorted(entries, key=lambda e: e.path)
 

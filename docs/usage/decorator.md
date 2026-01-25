@@ -4,6 +4,19 @@ description: The @test decorator marks functions as tests. Here's everything it 
 
 # The Decorator
 
+## Why a decorator?
+
+You might wonder: why not just name functions `test_*` and let pytest collect them?
+
+The decorator makes inline tests **opt-in**. Without `--inline-tests`, the plugin doesn't import your source files at all. It scans for the `@test` decorator via AST first. No decorator? The file is skipped. No import, no overhead, no accidental test runs.
+
+This matters:
+
+- **You control when inline tests run.** `pytest` runs your regular test suite. `itest` adds inline tests. Two modes, explicit choice.
+- **No pollution.** Your CI can run `pytest tests/` without touching source files.
+- **Naming freedom.** Write `rejects_empty_input()` instead of `test_rejects_empty_input()`.
+- **Method-level granularity.** Put `@test` on methods in regular classes without needing a `TestFoo` class.
+
 ## Basic usage
 
 ```python

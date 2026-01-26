@@ -35,6 +35,9 @@ itest = "inline_tests.cli:main"
 [project.entry-points.pytest11]
 inline_tests = "inline_tests.plugin"
 
+[project.entry-points.hatch]
+inline_tests = "inline_tests.hatch_hooks"
+
 [project.urls]
 Homepage = "https://github.com/dedalus-labs/inline-tests-python"
 Documentation = "https://oss.dedaluslabs.ai/inline-tests-python"
@@ -64,6 +67,7 @@ lint = [
     "prek>=0.3.0",
     "ty>=0.0.13",
     "vulture>=2.14",
+    "hatchling>=1.25.0",
 ]
 docs = [
     "mkdocs>=1.6",

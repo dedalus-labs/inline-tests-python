@@ -21,6 +21,40 @@ __all__ = ["strip_directory", "strip_file", "strip_source"]
 TEST_DECORATORS = frozenset({"test", "it"})
 
 
+def _is_inline_tests_import(node: ast.stmt) -> bool:
+    """Check if a statement is an inline_tests import to remove.
+
+    Removes:
+      - `from inline_tests import test`
+      - `from inline_tests import test, it`
+      - `import inline_tests`
+
+    Preserves:
+      - `from inline_tests import strip` (non-decorator imports)
+      - `from inline_tests import test, strip` -> `from inline_tests import strip`
+
+    """
+    if isinstance(node, ast.Import):
+        return any(alias.name == "inline_tests" for alias in node.names)
+
+    if isinstance(node, ast.ImportFrom):
+        module = node.module or ""
+        if not (module == "inline_tests" or module.startswith("inline_tests.")):
+            return False
+        return all(alias.name in TEST_DECORATORS for alias in node.names)
+
+    return False
+
+
+def _clean_mixed_import(node: ast.ImportFrom) -> ast.ImportFrom | None:
+    """Remove test/it from a mixed import, return None if nothing left."""
+    remaining = [alias for alias in node.names if alias.name not in TEST_DECORATORS]
+    if not remaining:
+        return None
+    node.names = remaining
+    return node
+
+
 def _is_test_decorator(node: ast.expr) -> bool:
     """Check if a decorator node is @test or @it (with or without call)."""
     if isinstance(node, ast.Name):
@@ -36,27 +70,53 @@ def _has_test_decorator(node: ast.FunctionDef | ast.AsyncFunctionDef | ast.Class
 
 
 class TestStripper(ast.NodeTransformer):
-    """AST transformer that removes @test-decorated functions and classes."""
+    """AST transformer that removes @test-decorated functions, classes, and imports."""
+
+    def visit_Module(self, node: ast.Module) -> ast.Module:
+        """Process module body, stripping tests and inline_tests imports."""
+        new_body = []
+        for stmt in node.body:
+            if _is_inline_tests_import(stmt):
+                continue
+
+            if isinstance(stmt, ast.ImportFrom):
+                module = stmt.module or ""
+                if module == "inline_tests" or module.startswith("inline_tests."):
+                    cleaned = _clean_mixed_import(stmt)
+                    if cleaned:
+                        new_body.append(cleaned)
+                    continue
+
+            result = self.visit(stmt)
+            if result is not None:
+                new_body.append(result)
+
+        node.body = new_body
+        return node
 
     def visit_FunctionDef(self, node: ast.FunctionDef) -> ast.FunctionDef | None:
         if _has_test_decorator(node):
             return None
+        self.generic_visit(node)
+        node.body = [s for s in node.body if not _is_inline_tests_import(s)]
         return node
 
     def visit_AsyncFunctionDef(self, node: ast.AsyncFunctionDef) -> ast.AsyncFunctionDef | None:
         if _has_test_decorator(node):
             return None
+        self.generic_visit(node)
+        node.body = [s for s in node.body if not _is_inline_tests_import(s)]
         return node
 
     def visit_ClassDef(self, node: ast.ClassDef) -> ast.ClassDef | None:
         if _has_test_decorator(node):
             return None
-        # Also strip @test methods from non-test classes
         node.body = [
             child
             for child in node.body
             if not (isinstance(child, (ast.FunctionDef, ast.AsyncFunctionDef)) and _has_test_decorator(child))
         ]
+        node.body = [s for s in node.body if not _is_inline_tests_import(s)]
         return node
 
 
@@ -217,8 +277,8 @@ class MyClass:
 
 
 @test
-def preserves_imports():
-    """Import statements are preserved."""
+def strips_inline_tests_import():
+    """inline_tests imports are stripped."""
     source = """
 from inline_tests import test
 import os
@@ -234,6 +294,37 @@ def keep():
     assert "import os" in result
     assert "keep" in result
     assert "remove_me" not in result
+    assert "inline_tests" not in result
+
+
+@test
+def preserves_non_decorator_imports():
+    """Non-decorator inline_tests imports are preserved."""
+    source = """
+from inline_tests.strip import strip_source
+
+def use_strip():
+    return strip_source("code")
+"""
+    result = strip_source(source)
+    assert "strip_source" in result
+    assert "use_strip" in result
+
+
+@test
+def cleans_mixed_imports():
+    """Mixed imports keep non-decorator parts."""
+    source = """
+from inline_tests import test, it
+from inline_tests.strip import strip_source
+
+def keep():
+    pass
+"""
+    result = strip_source(source)
+    assert "strip_source" in result
+    assert "keep" in result
+    assert "from inline_tests import test" not in result
 
 
 @test

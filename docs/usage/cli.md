@@ -72,21 +72,48 @@ Standard pytest exit codes:
 
 **Ship as-is.** The `@test` decorator is a no-op at runtime. Tests never execute unless you run `itest`. Zero overhead.
 
-**Strip tests.** Remove `@test` functions before packaging:
+**Strip tests.** Remove `@test` functions and imports before packaging:
 
 ```bash
 itest strip src/ -o dist/
 ```
 
+The stripper removes:
+
+- Functions and classes decorated with `@test` or `@it`
+- `@test` methods inside regular classes
+- `from inline_tests import test` and similar imports
+
 ### Build system integration
 
-**uv_build** — No transform hooks. Strip separately, then build:
+**Hatchling** — Automatic stripping during `hatch build` or `uv build`:
+
+```toml
+[build-system]
+requires = ["hatchling>=1.25", "inline-tests>=0.0.1"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.hooks.inline_tests]
+```
+
+That's it. Now `uv build` or `hatch build` strips tests automatically:
+
+```
+$ uv build
+Stripped 42 files
+Successfully built dist/mypackage-0.1.0-py3-none-any.whl
+```
+
+**Configuration:**
+
+```toml
+[tool.hatch.build.hooks.inline_tests]
+sources = ["src", "lib"]  # Directories to strip (default: ["src"])
+```
+
+**Manual stripping** — For build systems without hook support:
 
 ```bash
 itest strip src/ -o build/src
 cd build && uv build
 ```
-
-**hatchling** — Supports [build hooks](https://hatch.pypa.io/latest/plugins/build-hook/reference/). A future `inline-tests-hatch` plugin could strip automatically during `hatch build`.
-
-Both produce identical results. Choose based on your existing toolchain.

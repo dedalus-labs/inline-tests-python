@@ -21,3 +21,6 @@ jobs:
 
   license-headers:
     uses: ./.github/workflows/license-header-check.yml
+    permissions:
+      contents: write
+      pull-requests: write

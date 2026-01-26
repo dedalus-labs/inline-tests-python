@@ -111,3 +111,29 @@ class ValidationTests:
     )
     result = pytester.runpytest("--inline-tests", "-v")
     result.assert_outcomes(passed=2)
+
+
+def test_async_functions_run_with_asyncio(pytester: "pytest.Pytester") -> None:
+    """Async @test functions run via pytest-asyncio."""
+    pytester.makepyfile(
+        mymodule="""
+import asyncio
+from inline_tests import test
+
+async def fetch_data():
+    await asyncio.sleep(0.001)
+    return {"status": "ok"}
+
+@test
+async def fetches_correctly():
+    result = await fetch_data()
+    assert result["status"] == "ok"
+"""
+    )
+    # Need asyncio_mode=auto for pytest-asyncio
+    pytester.makeini("""
+[pytest]
+asyncio_mode = auto
+""")
+    result = pytester.runpytest("--inline-tests", "-v")
+    result.assert_outcomes(passed=1)

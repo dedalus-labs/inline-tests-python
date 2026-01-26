@@ -15,6 +15,8 @@ jobs:
 
   security:
     uses: ./.github/workflows/security.yml
+    secrets:
+      GITLEAKS_LICENSE: ${{ secrets.GITLEAKS_LICENSE }}
 
   typos:
     uses: ./.github/workflows/typos.yml

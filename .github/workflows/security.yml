@@ -2,6 +2,9 @@ name: Security
 
 on:
   workflow_call:
+    secrets:
+      GITLEAKS_LICENSE:
+        required: true
   push:
     branches: [main]
     paths:
@@ -28,6 +31,7 @@ jobs:
         uses: gitleaks/gitleaks-action@v2.3.4
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_LICENSE: ${{ secrets.GITLEAKS_LICENSE }}
 
   trivy:
     name: Vulnerability scan

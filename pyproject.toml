@@ -4,7 +4,7 @@ build-backend = "uv_build"
 
 [project]
 name = "inline-tests"
-version = "0.0.1"  # x-release-please-version
+version = "0.1.0"  # x-release-please-version
 description = "Colocate your Python tests, Rust-style"
 readme = "README.md"
 requires-python = ">=3.10"

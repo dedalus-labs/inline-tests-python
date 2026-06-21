@@ -36,7 +36,7 @@ Include:
 
 **Do NOT open public issues for security vulnerabilities.**
 
-Email [security@dedaluslabs.ai](mailto:security@dedaluslabs.ai). See [SECURITY.md](SECURITY.md).
+[Report privately via GitHub](https://github.com/dedalus-labs/inline-tests-python/security/advisories/new) or email [security@dedaluslabs.ai](mailto:security@dedaluslabs.ai). See [SECURITY.md](SECURITY.md).
 
 ## Contributing
 

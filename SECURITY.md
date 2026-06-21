@@ -6,6 +6,8 @@
 
 Email security reports to: [security@dedaluslabs.ai](mailto:security@dedaluslabs.ai)
 
+You can also [report privately via GitHub](https://github.com/dedalus-labs/inline-tests-python/security/advisories/new).
+
 Include:
 
 - Description of the vulnerability
